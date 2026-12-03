@@ -1,7 +1,8 @@
 # Key features
 
-- **Delete the last posted invoice** in a journal without breaking the accounting sequence lock.
-- **Per-company toggle** — enable or disable the behaviour independently for each company via `account_allow_delete_last_invoice` on `res.company`.
-- **Standard Settings UI** — the option appears directly in *Settings → Invoicing*, requiring no developer mode or manual configuration.
-- **Minimal footprint** — extends only `account.move.unlink` and `res.config.settings`; no new models or data files introduced.
-- **Safe by default** — the flag is `False` on installation, so existing companies are unaffected until an administrator explicitly opts in.
+- **Sequence-gap prevention** — deleting the last invoice in a journal releases its number so the next invoice reuses it, keeping the sequence continuous.
+- **Per-company opt-in** — `account_allow_delete_last_invoice` flag on `res.company`; off by default so existing companies are unaffected.
+- **Scoped to the last invoice only** — earlier invoices in the same journal retain standard Odoo deletion protection.
+- **Covers all journal entry types** — customer invoices, vendor bills, credit notes, and any journal entries numbered by a journal sequence.
+- **Single settings toggle** — enabled via **Invoicing → Configuration → Settings** with no additional setup required.
+- **Multi-company aware** — each company in a database controls the option independently.

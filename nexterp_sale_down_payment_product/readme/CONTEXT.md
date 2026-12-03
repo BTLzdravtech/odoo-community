@@ -1,7 +1,8 @@
 # Key features
 
-- **Configurable Down Payment Product** — set a company-level `l10n_ro_sale_down_payment_product_id` so every sale order down payment line and its invoice counterpart carry a real product.
-- **Fills the Odoo 19 gap** — standard Odoo 19 down payment lines have no product; this module restores product-level tracking without patching core code.
-- **Income account fallback** — when no company *Down Payment Account* is configured, the income account is derived from the selected down payment product.
-- **Multi-company ready** — the setting is stored per company (`res.company`) and exposed in *Settings → Default Accounts* for each entity.
-- **Zero workflow change** — the standard *Create Invoice → Down Payment* flow is unchanged; the product is injected automatically behind the scenes.
+- **Configurable down payment product per company** — set `l10n_ro_sale_down_payment_product_id` once in Settings and every new down payment line carries that product automatically.
+- **Works on both sale order and invoice lines** — the product appears on the down payment line of the sales order and on the resulting draft invoice without changing the usual *Create Invoice* flow.
+- **Improves reportability** — down payment lines are no longer product-less, making them easier to filter, group and audit in reports.
+- **Fallback income account from product** — when no company-level *Down Payment Account* is set, the income account is taken from the chosen product's configuration.
+- **Multi-company ready** — configured separately per company via `res.company.l10n_ro_sale_down_payment_product_id`, so each entity can use its own product.
+- **Zero workflow change** — line description stays the standard *Down Payment* text; users notice no difference in their daily flow.

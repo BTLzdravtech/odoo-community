@@ -1,12 +1,7 @@
 # Key features
 
-- **New "Current Month" delay type** added to `account.payment.term.line`,
-  complementing Odoo's built-in *Days*, *End of Month* and *End of Next Month* options.
-- **Automatic due-date calculation** anchored to the current calendar month,
-  so due dates never spill into the following month unexpectedly.
-- **Drop-in extension** — inherits `account.payment.term` and
-  `account.payment.term.line` with no breaking changes to existing terms.
-- **Works across all accounting documents** — customer invoices, vendor bills,
-  credit notes and payment schedules all respect the new delay type.
-- **No extra configuration required** — install the module and the new
-  delay type appears immediately in the Payment Terms configuration UI.
+- **New delay type "Day of the current Month"** — sets the due date to a fixed day within the invoice's own month, not a number of days after it.
+- **Same-month due dates** — an invoice dated 10 March with day *25* is due on 25 March, regardless of invoice date.
+- **Combinable term lines** — mix "Day of the current Month" lines with standard lines (e.g. part due on the 15th, balance on the 25th).
+- **Safe to uninstall** — term lines using the new delay type fall back to *Days after invoice date* rather than being deleted.
+- **Standard Odoo workflow** — configured directly in *Invoicing → Configuration → Payment Terms*, no extra setup screens required.

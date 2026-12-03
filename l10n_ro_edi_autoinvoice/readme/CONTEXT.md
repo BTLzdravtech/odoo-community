@@ -1,10 +1,10 @@
 # Key features
 
-- **Automatic ingestion of *autofacturi*** — self-invoices customers upload to the SPV in your company's name are taken in as customer invoices, not vendor bills.
-- **Reliable XML recognition** — a document is treated as a self-invoice only when the supplier VAT matches your company and the UBL type code is 389, so your own outgoing invoices are never confused with one.
-- **Dedicated self-invoicing journals** — set `l10n_ro_sequence_type` to *Customer Auto Invoicing* and `l10n_ro_partner_id` to the customer; the imported invoice keeps the customer's own number and is posted automatically.
-- **SPV deduplication** — an imported self-invoice is immediately flagged as validated in the SPV so a later synchronization never creates a duplicate.
-- **Both SPV sync paths covered** — works with the `l10n_ro_edi` scheduled sync and with the **SPV Messages** list from `l10n_ro_message_spv` (ticked *Self-Invoice* → *Create Invoice*).
-- **Outbound *autofacturi* handled too** — vendor bills/refunds on a *Supplier Auto Invoicing* purchase journal are uploaded to ANAF with `autofactura=DA`, `standard=UBL` (or `CN` for credit notes), and `CreditNoteTypeCode` 381 instead of Odoo's default 261.
-- **Company-level toggle** — `l10n_ro_create_customer_autoinvoice` in **Settings → Accounting** controls whether self-invoices are taken in as customer invoices at all.
-- **No enterprise dependency** — the *Ro Auto Invoicing* journal fields are added by this module itself; `l10n_ro_account_enterprise` is optional.
+- **Automatic intake of customer self-invoices (autofacturi)** — self-invoices your customers upload to the SPV in your company's name are pulled in as customer invoices, not vendor bills.
+- **Reliable self-invoice recognition** — a document is treated as a self-invoice only when your company is the supplier *and* the document is marked self-billed; your own outgoing invoices are never confused for one.
+- **Customer numbering preserved** — when a dedicated self-invoicing journal exists for the customer (`l10n_ro_sequence_type` = *Customer Auto Invoicing*), the invoice keeps the customer's original number and is posted automatically.
+- **Duplicate-safe synchronisation** — once taken in, the invoice is flagged as validated in the SPV so neither the scheduled download nor the **Messages SPV** list creates it a second time.
+- **Outgoing self-invoices supported** — vendor bills and refunds on a *Supplier Auto Invoicing* journal are uploaded to ANAF as self-invoices with the correct CIUS-RO credit-note type code.
+- **Protected drafts** — a self-invoice stranded in draft (no matching journal) cannot be deleted and can only be confirmed in a Customer Auto Invoicing journal.
+- **Per-company opt-in** — controlled by `l10n_ro_create_customer_autoinvoice` on `res.company`, toggled from **Invoicing → Configuration → Settings**.
+- **Both sync paths covered** — works with the scheduled e-Factura download and the **Invoicing → SPV → Messages SPV** manual list.

@@ -1,20 +1,8 @@
 # Key features
 
-- Inherits `account.report_invoice_document` (priority 100) so the
-  standard Invoice / Credit Note PDF is replaced everywhere it is used.
-- Optional **VAT** column added next to each invoice line, showing
-  `price_total - price_subtotal` per line.
-- Optional **Total** column added next to each invoice line, showing
-  the line total including taxes.
-- Refund (storno) invoices can be printed with negative quantities,
-  base, tax and total amounts so that the document visually matches the
-  accounting sign.
-- Section subtotals on grouped layouts are recomputed via
-  `get_section_subtotal`, `get_section_tax_amount` and
-  `get_section_total_amount` to remain consistent with the printed sign.
-- New `report_precision` field on `uom.uom` lets each unit of measure
-  define its own number of decimal places for printed quantities.
-- The grouped lines view (`td_quantity_grouped`) is patched so the unit
-  count column also respects the refund sign and UoM precision.
-- All toggles are per company, stored on `res.company`, and exposed
-  through the standard Accounting Settings form.
+- **VAT column per line** — adds a tax-amount column to the printed invoice, including subtotals for sections (`get_section_tax_amount`).
+- **Total column per line** — adds an amount-including-taxes column so customers see the gross total for each line.
+- **Storno credit notes** — `print_show_refunds` prints credit note quantities, amounts, taxes and totals as negative values without altering Odoo's internal `tax_totals`.
+- **Per-UoM print precision** — `report_precision` on `uom.uom` controls how many decimals the printed quantity shows (e.g. 3 for kg, 0 for pieces).
+- **Per-company settings** — all three flags (`print_show_refunds`, `print_invoice_tax_value`, `print_invoice_total_value`) are stored on `res.company` and configured via **Invoicing → Configuration → Settings**.
+- **Works with both invoice layouts** — detailed and grouped invoice report templates both honour the new columns.

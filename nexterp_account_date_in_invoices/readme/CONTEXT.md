@@ -1,7 +1,7 @@
 # Key features
 
-- **Automatic accounting date alignment** — vendor bill accounting date is set to the invoice date whenever the fiscal period is open.
-- **Tax lock date awareness** — if the invoice date falls inside a locked period, the accounting date is automatically shifted to `tax_lock_date + 1`, preventing illegal back-dating.
-- **Zero configuration** — logic activates on install with no settings to adjust.
-- **Transparent to users** — accountants work with invoice dates as usual; the module handles period compliance silently.
-- **Lightweight `account` dependency** — no additional modules required beyond the standard Odoo Invoicing / Accounting app.
+- **Accounting Date follows Bill Date** — for Romanian-fiscal-country companies, vendor bills and purchase receipts automatically set the Accounting Date to the Bill Date.
+- **Tax lock date protection** — if the bill date falls in a closed VAT period, the accounting date shifts to the first day after the tax lock date, keeping closed returns untouched.
+- **Romania-specific, non-intrusive** — customer invoices and companies with other fiscal countries retain standard Odoo behaviour.
+- **Zero configuration** — activates automatically for every company whose fiscal country is set to Romania in **Invoicing → Configuration → Settings → Taxes → Fiscal Country**.
+- **Overrides `_get_accounting_date`** on `account.move` — lightweight, single-method extension with no new fields or UI elements.

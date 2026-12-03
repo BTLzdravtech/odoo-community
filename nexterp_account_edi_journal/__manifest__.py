@@ -2,8 +2,8 @@
 # License LGPL-3 or later
 
 {
-    "name": "NextERP - Account EDI Journalt",
-    "version": "19.0.0.0.1",
+    "name": "NextERP - Account EDI Journal",
+    "version": "19.0.0.0.2",
     "summary": """ NextERP - Account EDI Journal""",
     "category": "Accounting",
     "author": "NextERP Romania",

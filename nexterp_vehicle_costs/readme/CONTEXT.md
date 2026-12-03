@@ -1,10 +1,10 @@
 # Key features
 
-- **Vehicle costs from supplier invoices** — each invoice line can be tagged with a `fleet_service_type_id`; validating the bill creates `fleet.vehicle.log.services` or `fleet.vehicle.log.contract` records automatically.
-- **Vehicle costs from stock moves** — warehouse receipts and transfers can be linked to a vehicle and optionally flagged as a refuel, generating service log entries on transfer validation.
-- **Automatic cost reversal** — cancelling an invoice or stock transfer cancels the associated vehicle cost logs, keeping the fleet history consistent.
-- **Contract generation from products** — enabling `vehicle_contract` on a product template triggers automatic contract log creation whenever that product appears on a supplier bill.
-- **Romanian non-deductible VAT support** — per-vehicle `not_deductible` flag and `l10n_ro_nondeductible_percent` integrate with the `l10n_ro_nondeductible_vat` localization module.
-- **Vehicle ownership tracking** — `owner_id` on the vehicle propagates to all service and contract logs for partner-level cost analysis.
-- **Costs Analysis Log report** — dedicated pivot and list report under *Fleet → Reporting → Costs Log* with filtering by vehicle, service type, and date.
-- **Pre-loaded fuel service type** — ships with a *Realimentare* service type ready for Romanian fuel cost tracking.
+- **Automatic cost booking from vendor bills** — adding a *Vehicle Service Type* to a bill line posts the cost directly on the vehicle when the bill is confirmed.
+- **Stock-to-vehicle cost booking** — goods issued to a consumption location for a vehicle (`stock.move.vehicle_id`) become a fleet cost on transfer validation.
+- **Immutable stock-sourced costs** — costs booked from a validated stock move (`nexterp.fleet.cost.stock.mixin`) cannot be edited or deleted by hand; returns book a correcting negative cost automatically.
+- **Romanian non-deductible VAT support** — per-vehicle `not_deductible` flag, `l10n_ro_nondeductible_percent` selection and a linked `tax_non_deductible` applied to consumed goods.
+- **Vehicle owner tracking** — `owner_id` on `fleet.vehicle` propagates to every service and contract cost record.
+- **Service type categories** — *Combustibil* (fuel), *Parts*, *Service* and *Contract* categories on `fleet.service.type`, with a ready-made *Realimentare* refuelling type.
+- **Costs Log report** — pivot and list views at *Fleet → Reporting → Costs Log*, filterable by vehicle, service type and date.
+- **Contract auto-generation from invoices** — products with `vehicle_contract = True` trigger vehicle contract creation on supplier invoice posting.

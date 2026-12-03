@@ -1,7 +1,8 @@
 # Key features
 
-- **Line-level exception visibility** — `exception_ids`, `exceptions_summary` and `is_exception_danger` are exposed directly on every `purchase.order.line`, not just at order header level.
-- **Extends `purchase_exception`** — plugs into the existing OCA exception-rule engine without replacing it; all rules you already configured continue to work unchanged.
-- **HTML exception summary** — `exceptions_summary` renders a colour-coded, human-readable digest of all triggered rules per line, visible inline in the order form.
-- **Danger flag** — `is_exception_danger` lets you spot critical violations at a glance directly in the order lines list, enabling faster triage on large orders.
-- **Zero configuration required** — install and the line-level indicators appear automatically on the standard Purchase Order form.
+- **Line-level exception visibility** — exception rules from `purchase_exception` are evaluated per order line, not just per order header.
+- **Red highlight on offending lines** — lines that break a rule are shown in red directly on the *Products* tab of the purchase order form.
+- **Auto-clears on correction** — once the line no longer triggers a rule, the highlight disappears automatically.
+- **`exceptions_summary` tooltip** — an HTML summary (`exceptions_summary`) is computed on each `purchase.order.line` so users can see exactly which rules fired.
+- **Danger flag** — `is_exception_danger` boolean lets you filter or report on lines with active blocking exceptions.
+- **Zero extra configuration** — simply define your rules in **Purchase → Configuration → Purchase Exception Rules** and the line-level checks work immediately.

@@ -1,17 +1,9 @@
 # Key features
 
-- **Storno instead of CreditNote** — submits `out_refund` documents to ANAF
-  SPV as UBL `Invoice` type **380** with negative values, not CreditNote **381**.
-- **Per-company opt-in** — single boolean field `l10n_ro_credit_note_einvoice`;
-  companies not enabled keep the default 381 behaviour.
-- **Fully negated XML** — line quantities, allowances/charges, VAT totals and
-  all `LegalMonetaryTotal` amounts are negated; item net price (BT-146) stays
-  positive per BR-27.
-- **BillingReference auto-filled** — BT-25 and BT-26 reference the original
-  reversed invoice number and date in `cac:BillingReference`.
-- **Matching storno PDF** — printed report shows *Storno Invoice* title,
-  negative quantities/amounts and a *Storno of invoice …* reference line.
-- **Zero accounting impact** — Odoo ledger entries are untouched; only the
-  UBL XML sent to e-Factura / SPV changes.
-- **UBL compliance** — `DocumentTypeCode 50` suppressed on the embedded PDF
-  (not allowed on Invoice 380, per UBL-SR-43).
+- **Storno credit notes for ANAF e-Factura** — sends customer credit notes as Invoice 380 with negative amounts instead of a standard credit note with positive amounts.
+- **Per-company opt-in** — controlled by `l10n_ro_credit_note_einvoice` on `res.company`; other companies continue sending regular credit notes.
+- **Negative amounts throughout** — quantities, discounts, charges, VAT totals and grand total are negated; unit price stays positive per ANAF rules.
+- **Bilateral reference** — the storno document carries the original invoice number and date so ANAF and the customer can match the two documents.
+- **Matching PDF** — printed report is titled *Storno Invoice*, displays a *Storno of invoice … dated …* reference line and negative quantities/amounts.
+- **Accounting untouched** — journal entries and the credit note record remain unchanged; only the XML sent to ANAF e-Factura and its PDF are affected.
+- **Extends `l10n_ro_edi_extension`** — plugs cleanly into the existing Romanian e-invoicing stack with no changes to base UBL-RO logic outside the storno path.
