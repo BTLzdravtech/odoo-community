@@ -9,6 +9,34 @@ from odoo import fields, models
 class StockQuant(models.Model):
     _inherit = "stock.quant"
 
+    def _nexterp_book_value(self):
+        """The value of the quant, for the inventory document.
+
+        ``value`` is kept for the inventory administrators, but the document
+        records it whoever counts: an inventory user applying a count must
+        not be stopped by a field they are not shown. Read as superuser, for
+        this quant only.
+        """
+        self.ensure_one()
+        return self.sudo().value
+
+    def _get_inventory_move_values(
+        self,
+        qty,
+        location_id,
+        location_dest_id,
+        package_id=False,
+        package_dest_id=False,
+    ):
+        """Carry the price of the inventory line onto a surplus move."""
+        res = super()._get_inventory_move_values(
+            qty, location_id, location_dest_id, package_id, package_dest_id
+        )
+        price = self.env.context.get("nexterp_inventory_prices", {}).get(self.id)
+        if price and location_dest_id.usage == "internal":
+            res["nexterp_inventory_price"] = price
+        return res
+
     def action_apply_inventory(self, date=None):
         """
         Automatically create and validate inventory records when stock quants
@@ -86,7 +114,7 @@ class StockQuant(models.Model):
 
         for inventory in inventories:
             for line in inventory.inventory_line_ids:
-                line.inventory_value = line.quant_id.value
+                line.inventory_value = line.quant_id._nexterp_book_value()
                 line.inventory_diff_value = line.inventory_value - line.value
             inventory.state = "done"
 
